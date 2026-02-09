@@ -1,16 +1,134 @@
-# React + Vite
+https://youtu.be/A9MC2FILi68
+🐱‍👤 Pokédex – TP Fullstack Pokémon
+📌 Contexte
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Ce projet a été réalisé dans le cadre d’un TP fullstack visant à mettre en œuvre une application web complète avec :
 
-Currently, two official plugins are available:
+un backend Node.js / Express / MongoDB
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+un frontend React
 
-## React Compiler
+une communication API REST
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+un CRUD fonctionnel
 
-## Expanding the ESLint configuration
+une fonctionnalité bonus
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+L’application reproduit le fonctionnement d’un Pokédex, avec une attention particulière portée à la structure, à l’UX et à la cohérence technique.
+
+🧱 Architecture du projet
+Backend
+
+Node.js
+
+Express
+
+MongoDB (via Mongoose)
+
+Base locale : pokedex
+
+Collection : pokemons
+
+Images servies statiquement (/assets, /types)
+
+Frontend
+
+React + Vite
+
+react-router-dom
+
+CSS personnalisé (inspiration Pokédex)
+
+🔧 Fonctionnalités Backend
+CRUD Pokémon
+
+GET /api/pokemons?page=&limit=
+→ Récupération paginée des Pokémon
+
+GET /api/pokemons/:id
+→ Détails d’un Pokémon
+
+GET /api/pokemons/search?q=
+→ Recherche par nom
+
+POST /api/pokemons
+→ Création d’un Pokémon personnalisé
+
+PATCH /api/pokemons/:id
+→ Modification des informations
+
+DELETE /api/pokemons/:id
+→ Suppression d’un Pokémon
+
+Les Pokémon sont persistés en base MongoDB.
+
+🎨 Fonctionnalités Frontend
+Page Liste (Pokédex)
+
+Affichage des Pokémon sous forme de cartes
+
+Pagination (20 par page)
+
+Recherche dynamique par nom
+
+Icônes de types
+
+Navigation vers la page détail
+
+Page Détail Pokémon
+
+Affichage complet des informations
+
+Icônes de types
+
+Modification du nom
+
+Suppression avec confirmation
+
+Page dédiée en plein écran
+
+Page Création Pokémon
+
+Création d’un Pokémon personnalisé
+
+Choix :
+
+nom français / anglais
+
+types (maximum 2)
+
+statistiques (HP, Attack, Defense, etc.)
+
+image via URL (ou aperçu local)
+
+Aperçu en temps réel du Pokémon
+
+Données sauvegardées en base
+
+⚔️ Fonctionnalité Bonus – Mode Versus
+
+Une fonctionnalité bonus a été implémentée :
+
+Sélection de deux Pokémon
+
+Calcul de puissance basé sur les statistiques
+
+Comparaison automatique
+
+Détermination du gagnant
+
+Interface dédiée type arène Pokémon
+
+Cette fonctionnalité exploite les données existantes et apporte une interaction supplémentaire cohérente avec l’univers Pokémon.
+
+🎯 Choix techniques
+
+Pagination côté backend pour de meilleures performances
+
+Stockage des images par URL (bonne pratique, évite le base64)
+
+React Router avec gestion des layouts pour une UX maîtrisée
+
+Séparation claire front / back
+
+CSS personnalisé pour une interface proche d’un vrai Pokédex

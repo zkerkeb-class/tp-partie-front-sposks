@@ -1,0 +1,195 @@
+/* --- RESET & FONTS --- */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+.dexDetailApp {
+  min-height: 100vh;
+  background: #f3efe8;
+  font-family: 'Arial Black', sans-serif;
+}
+
+/* --- TOPBAR (SANS BOUTON RETOUR) --- */
+.dexDetailTopbar {
+  height: 80px;
+  background: #e63a3a;
+  border-bottom: 6px solid #c92b2b;
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+}
+
+/* --- LAYOUT --- */
+.dexDetailLayout {
+  display: grid;
+  grid-template-columns: 350px 1fr;
+  gap: 30px;
+  max-width: 1100px;
+  margin: 30px auto;
+  padding: 0 20px;
+}
+
+@media (max-width: 900px) {
+  .dexDetailLayout { grid-template-columns: 1fr; }
+}
+
+/* --- LEFT PANEL (VISUEL) --- */
+.dexLeftCard {
+  background: #d61f2b;
+  border-radius: 20px;
+  padding: 20px;
+  border: 4px solid #b01a24;
+  box-shadow: 10px 10px 0 rgba(0,0,0,0.1);
+}
+
+.dexSpriteFrame {
+  background: #e9e9e9;
+  height: 250px;
+  border-radius: 12px;
+  border: 5px solid #444;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  position: relative;
+  transition: all 0.2s;
+  overflow: hidden;
+}
+
+.dexSpriteFrame:hover {
+  background: #fff;
+  border-color: #2fd3ff;
+}
+
+.dexSpriteFrame::after {
+  content: "MODE: SHINY / NORMAL";
+  position: absolute;
+  top: 8px;
+  font-size: 8px;
+  letter-spacing: 1px;
+  color: #aaa;
+}
+
+.dexSprite {
+  max-width: 85%;
+  max-height: 85%;
+  object-fit: contain;
+}
+
+.dexNamePlate {
+  background: #222;
+  color: #52ae5f;
+  border: 3px solid #555;
+  border-radius: 6px;
+  height: 55px;
+  margin: 15px 0;
+  display: flex;
+  align-items: center;
+  padding: 0 15px;
+  font-family: 'Courier New', monospace;
+  font-size: 24px;
+  text-transform: uppercase;
+  box-shadow: inset 0 0 15px rgba(0,0,0,0.9);
+}
+
+.dexTypeIcons {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  padding: 10px;
+}
+
+.dexTypeIconBig {
+  width: 90px;
+  height: 30px;
+  object-fit: contain;
+}
+
+/* --- RIGHT PANEL (STATS AVEC JAUGES) --- */
+.dexPanelCard {
+  background: white;
+  border-radius: 20px;
+  padding: 30px;
+  border: 2px solid #ddd;
+}
+
+.dexStatRow {
+  display: grid;
+  grid-template-columns: 80px 45px 1fr; /* Label | Valeur | Barre */
+  align-items: center;
+  gap: 15px;
+  padding: 12px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.k { font-size: 11px; color: #888; text-transform: uppercase; font-weight: bold; }
+.v { font-weight: 900; color: #333; font-size: 14px; text-align: right; }
+
+/* Conteneur de la barre */
+.statBarBg {
+  height: 12px;
+  background: #eee;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid #ddd;
+}
+
+/* La jauge animée */
+.statBarFill {
+  height: 100%;
+  background: linear-gradient(90deg, #ff7f7f, #e63a3a);
+  border-radius: 10px;
+  transition: width 0.6s ease-out;
+}
+
+.dexDescBox {
+  background: #1a1a1a;
+  color: #00ff41;
+  padding: 18px;
+  border-radius: 12px;
+  margin-top: 20px;
+  font-family: 'Courier New', monospace;
+  font-size: 14px;
+  border: 3px solid #333;
+  line-height: 1.5;
+}
+
+/* --- ACTIONS (LOGOS ESPACÉS) --- */
+.dexActions {
+  margin-top: 30px;
+  display: flex;
+  justify-content: space-around;
+  padding: 20px;
+  background: #fdfdfd;
+  border-top: 2px solid #eee;
+  border-radius: 0 0 20px 20px;
+}
+
+.dexBtn {
+  border: none;
+  background: none;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.dexBtn:hover { transform: scale(1.2); }
+
+.dexBtn.primary::before { content: "🛠️"; font-size: 28px; }
+.dexBtn.danger::before { content: "🗑️"; font-size: 28px; }
+
+.dexBtn span {
+  font-size: 10px;
+  font-weight: 800;
+  color: #bbb;
+  text-transform: uppercase;
+}
+
+/* --- MESSAGES --- */
+.dexMsg {
+  padding: 40px;
+  text-align: center;
+  font-size: 18px;
+  color: #d61f2b;
+}
